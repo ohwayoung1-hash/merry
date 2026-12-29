@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메리네 가계부</title>
+  <style>
+    :root {
+      --wool-bg-top: #ffffff;
+      --wool-bg-mid: #fbf8f3;
+      --wool-bg-bot: #f4eee4;
+      --cocoa-dark: #5c4a3c;
+      --cocoa-mid: #8b7461;
+      --wool-light: #efe6d8;
+      --wool-peach: #f7efe4;
+      --cream: #ffffff;
+      --cream-2: #f8f3eb;
+      --ink: #46382e;
+      --muted: #8a796b;
+      --line: #e4d9c9;
+      --butter-1: #f7ebd2;
+      --butter-2: #e7cfa3;
+      --clover-1: #ece6dc;
+      --clover-2: #d6c8b4;
+      --rose-1: #f6e4df;
+      --rose-2: #e4b9b0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      padding: 26px 16px 44px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.96) 0%, transparent 32%),
+        radial-gradient(circle at 86% 16%, rgba(239, 230, 216, 0.72) 0%, transparent 30%),
+        linear-gradient(180deg, var(--wool-bg-top) 0%, var(--wool-bg-mid) 56%, var(--wool-bg-bot) 100%);
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .merry-banner {
+      background: linear-gradient(180deg, #ffffff 0%, #f7f1e7 100%);
+      border: 2px solid var(--cocoa-dark);
+      border-radius: 22px;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.95),
+        0 4px 0 var(--cocoa-dark),
+        0 10px 22px rgba(92, 74, 60, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .banner-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--cocoa-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .level-pill {
+      background: var(--cream-2);
+      border: 1.8px solid var(--cocoa-dark);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      box-shadow: 0 2px 0 rgba(92, 74, 60, 0.14);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--cream);
+      border: 2px solid var(--cocoa-dark);
+      border-radius: 20px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 0 var(--cocoa-dark), 0 8px 16px rgba(92, 74, 60, 0.07);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-title {
+      font-size: 16px;
+      font-weight: 900;
+      min-width: 124px;
+      text-align: center;
+      color: var(--cocoa-dark);
+      background: var(--cream-2);
+      border: 1.8px solid var(--line);
+      border-radius: 13px;
+      padding: 5px 11px;
+    }
+
+    button {
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      background: linear-gradient(180deg, #ffffff 0%, #f5efe6 100%);
+      border: 1.8px solid var(--cocoa-dark);
+      border-radius: 13px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2.5px 0 var(--cocoa-dark);
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+
+    button:hover {
+      filter: brightness(0.99);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 0 var(--cocoa-dark);
+    }
+
+    button.gold-btn {
+      background: linear-gradient(180deg, var(--butter-1) 0%, var(--butter-2) 100%);
+      color: #4f3d28;
+    }
+
+    button.mint-btn {
+      background: linear-gradient(180deg, var(--clover-1) 0%, var(--clover-2) 100%);
+      color: #48392b;
+    }
+
+    button.mini-btn {
+      padding: 4px 9px;
+      font-size: 11px;
+      border-radius: 10px;
+      box-shadow: 0 2px 0 var(--cocoa-dark);
+    }
+
+    button.del-btn {
+      background: linear-gradient(180deg, var(--rose-1) 0%, var(--rose-2) 100%);
+      color: #663c35;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 2.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .window-box {
+      background: var(--cream);
+      border: 2px solid var(--cocoa-dark);
+      border-radius: 22px;
+      padding: 15px;
+      box-shadow: 0 4px 0 var(--cocoa-dark), 0 10px 20px rgba(92, 74, 60, 0.08);
+    }
+
+    .window-header {
+      background: linear-gradient(90deg, #faf6f0 0%, #f1e9dd 100%);
+      color: var(--cocoa-dark);
+      border: 1.8px solid var(--cocoa-dark);
+      border-radius: 14px;
+      padding: 7px 13px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .weekdays, .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .weekdays div {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      background: var(--cream-2);
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      padding: 5px 0;
+    }
+
+    .weekdays div:first-child { color: #b85d56; }
+    .weekdays div:last-child { color: #677d96; }
+
+    .day-cell {
+      height: 114px;
+      min-height: 114px;
+      max-height: 114px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.6px solid #e6dccd;
+      border-radius: 14px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .day-cell:hover {
+      border-color: var(--cocoa-mid);
+      background: #fcf9f4;
+      transform: translateY(-1px);
+    }
+
+    .day-cell.other-month {
+      background: #f8f5f0;
+      color: #bfb3a5;
+      border-color: #ece4d8;
+    }
+
+    .day-cell.today {
+      background: #fdf6e6;
+      border-color: #d6b274;
+    }
+
+    .day-cell.today .day-num {
+      background: linear-gradient(180deg, #f3dfb7, #dfbe84);
+      color: #4a3824;
+      border: 1.4px solid var(--cocoa-dark);
+      border-radius: 999px;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+    }
+
+    .day-cell.selected {
+      border: 2.2px solid var(--cocoa-dark);
+      background: #f6f1e8;
+      box-shadow: inset 0 0 0 1px #ebe1d2;
+    }
+
+    .day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .day-num {
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .day-badge {
+      font-size: 10px;
+      font-weight: 800;
+      background: #f2ece2;
+      color: var(--cocoa-dark);
+      border: 1px solid #d9ccb9;
+      border-radius: 999px;
+      padding: 0 6px;
+    }
+
+    .event-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: #f7f2e9;
+      color: var(--cocoa-dark);
+      border: 1px solid #dfd3c2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      flex-shrink: 0;
+      line-height: 1.35;
+    }
+
+    .event-chip::before {
+      content: "• ";
+      color: var(--cocoa-mid);
+    }
+
+    .event-chip.apt-alert {
+      background: #ebe4d7;
+      color: #4a3a2a;
+      border: 1.2px solid #c4b39b;
+      font-weight: 800;
+    }
+
+    .event-chip.apt-alert::before {
+      content: "▪ ";
+    }
+
+    .event-chip.apt-win {
+      background: #f5e9dc;
+      color: #5a3f28;
+      border: 1.2px solid #d7b892;
+      font-weight: 800;
+    }
+
+    .event-chip.apt-win::before {
+      content: "★ ";
+    }
+
+    .event-chip.done {
+      text-decoration: line-through;
+      opacity: 0.58;
+      background: #f2ede6;
+      color: #9a8b7d;
+      border-color: #dfd6ca;
+    }
+
+    .more-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-left: 3px;
+      flex-shrink: 0;
+      line-height: 1.25;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .row-form {
+      flex-direction: row;
+    }
+
+    input[type="text"], input[type="date"], input[type="password"], input[type="number"] {
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1.8px solid #dfd3c3;
+      border-radius: 12px;
+      width: 100%;
+      outline: none;
+    }
+
+    input[type="text"]:focus, input[type="date"]:focus, input[type="password"]:focus, input[type="number"]:focus {
+      border-color: var(--cocoa-dark);
+      box-shadow: 0 0 0 3px rgba(228, 217, 201, 0.55);
+    }
+
+    .quest-divider {
+      margin: 16px 0 12px;
+      padding-top: 14px;
+      border-top: 2px dashed #e2d6c6;
+    }
+
+    .quest-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quest-subbar-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--cocoa-dark);
+    }
+
+    .quest-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-pill {
+      font-size: 11px;
+      font-weight: 800;
+      background: #f4eee4;
+      color: var(--cocoa-dark);
+      border: 1.4px solid #cbbba6;
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 13px;
+      background: var(--cream-2);
+      border: 1.5px solid #e6dccd;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    li label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      cursor: pointer;
+      word-break: break-word;
+    }
+
+    .schedule-title-btn {
+      background: none;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(92, 74, 60, 0.35);
+    }
+
+    .schedule-title-btn:hover {
+      transform: none;
+      filter: none;
+      color: var(--cocoa-mid);
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--cocoa-dark);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .empty {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #fbf8f3;
+      border: 1.5px dashed #dfd3c3;
+      border-radius: 13px;
+      padding: 11px 8px;
+    }
+
+    .apt-section {
+      margin-top: 18px;
+    }
+
+    .apt-controls {
+      display: grid;
+      grid-template-columns: 2fr 0.8fr 0.8fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .apt-controls { grid-template-columns: 1fr 1fr; }
+      .apt-controls .apt-fetch-btn { grid-column: 1 / -1; }
+    }
+
+    .apt-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--cream-2);
+      border: 1.5px solid #e6dccd;
+      border-radius: 14px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+
+    .region-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .region-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      background: #ffffff;
+      border: 1.5px solid #ddd0be;
+      border-radius: 999px;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+
+    .apt-search-box {
+      min-width: 210px;
+      max-width: 280px;
+      flex: 1;
+    }
+
+    .apt-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .apt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+
+    .apt-card {
+      background: #ffffff;
+      border: 1.6px solid #e6dccd;
+      border-radius: 15px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .apt-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--cocoa-dark);
+      margin-bottom: 4px;
+    }
+
+    .apt-meta {
+      font-size: 12px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .apt-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(70, 56, 46, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--cream);
+      border: 2px solid var(--cocoa-dark);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 6px 0 var(--cocoa-dark), 0 18px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--cocoa-dark);
+      margin: 0 0 10px;
+    }
+
+    .modal-detail-box {
+      background: #fbf8f3;
+      border: 1.6px solid #e6dccd;
+      border-radius: 15px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .modal-detail-row { margin-bottom: 4px; }
+    .modal-detail-row:last-child { margin-bottom: 0; }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="merry-banner">
+      <div>
+        <h1>메리네 가계부</h1>
+        <div class="sub">일정과 할 일, 서울·경기 주요 청약 일정을 한눈에 챙기는 배포용 보드 (데이터는 각 브라우저 로컬에만 저장)</div>
+      </div>
+      <div class="banner-right">
+        <div class="level-pill" id="quest-status-pill">완료 0개</div>
+        <button type="button" class="mini-btn del-btn" id="reset-local-btn">로컬 초기화</button>
+      </div>
+    </header>
+
+    <div class="top-bar">
+      <div class="month-nav">
+        <button type="button" id="prev-month">◀ 이전 달</button>
+        <div class="month-title" id="month-label"></div>
+        <button type="button" id="next-month">다음 달 ▶</button>
+      </div>
+      <button type="button" id="today-btn">오늘 위치</button>
+    </div>
+
+    <div class="layout">
+      <section class="window-box">
+        <div class="window-header">
+          <span>메리 캘린더</span>
+          <span style="font-size:11.5px; font-weight:700;">알림 클릭 시 상세 보기</span>
+        </div>
+        <div class="weekdays">
+          <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+        </div>
+        <div class="days-grid" id="days-grid"></div>
+      </section>
+
+      <aside class="window-box">
+        <div class="window-header">
+          <span id="selected-date-title">선택 날짜 일정</span>
+        </div>
+
+        <form id="schedule-form">
+          <input type="date" id="date-input" required />
+          <input type="text" id="title-input" placeholder="새 일정 제목 입력" required />
+          <button type="submit" class="gold-btn">일정 등록</button>
+        </form>
+
+        <ul id="day-schedule-list"></ul>
+
+        <div class="quest-divider">
+          <div class="quest-subbar">
+            <span class="quest-subbar-title">해야 할 일</span>
+            <div class="quest-right">
+              <span class="exp-pill" id="todo-count">0/0</span>
+              <button type="button" class="mini-btn" id="clear-done-todos">완료 정리</button>
+            </div>
+          </div>
+
+          <form id="todo-form" class="row-form">
+            <input type="text" id="todo-input" placeholder="해야 할 일 입력" required />
+            <button type="submit" class="mint-btn">추가</button>
+          </form>
+
+          <ul id="todo-list"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="window-box apt-section">
+      <div class="window-header">
+        <span>청약홈 APT 분양정보 조회 (서울 · 화성 · 용인 · 수원 · 의왕 · 과천)</span>
+        <span style="font-size:11.5px; font-weight:700;">/ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancDetail</span>
+      </div>
+
+      <div class="apt-controls">
+        <input type="password" id="apt-service-key" placeholder="공공데이터포털 서비스 인증키 입력 (각 사용자 브라우저에만 저장)" autocomplete="off" />
+        <input type="number" id="apt-page" min="1" value="1" title="페이지" />
+        <input type="number" id="apt-per-page" min="1" max="100" value="30" title="조회 건수" />
+        <button type="button" class="gold-btn apt-fetch-btn" id="fetch-apt-btn">청약 공고 불러오기</button>
+      </div>
+
+      <div class="apt-filter-bar">
+        <div class="region-chips" id="region-chips">
+          <label class="region-label"><input type="checkbox" class="region-cb" value="서울" checked /> 서울</label>
+          <label class="region-label"><input type="checkbox" class="region-cb" value="화성" checked /> 화성</label>
+          <label class="region-label"><input type="checkbox" class="region-cb" value="용인" checked /> 용인</label>
+          <label class="region-label"><input type="checkbox" class="region-cb" value="수원" checked /> 수원</label>
+          <label class="region-label"><input type="checkbox" class="region-cb" value="의왕" checked /> 의왕</label>
+          <label class="region-label"><input type="checkbox" class="region-cb" value="과천" checked /> 과천</label>
+          <button type="button" class="mini-btn" id="all-regions-btn">전체 선택</button>
+        </div>
+        <input type="text" class="apt-search-box" id="apt-keyword" placeholder="단지명 또는 상세 위치 검색" />
+      </div>
+
+      <div class="apt-status" id="apt-status">인증키를 입력한 뒤 [청약 공고 불러오기]를 눌러 주세요.</div>
+      <div class="apt-grid" id="apt-list"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 class="modal-title" id="modal-title">일정 상세 정보</h2>
+      <div class="modal-detail-box" id="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="mini-btn mint-btn" id="modal-toggle-done">완료 상태 전환</button>
+        <button type="button" class="mini-btn del-btn" id="modal-delete">일정 삭제</button>
+        <button type="button" class="mini-btn" id="modal-close">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCHEDULE_KEY = 'merry_share_schedules_v1';
+    const TODO_KEY = 'merry_share_todos_v1';
+    const APT_KEY_STORAGE = 'merry_share_apt_key_v1';
+    const APT_ENDPOINT = 'https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancDetail';
+    const TARGET_REGIONS = ['서울', '화성', '용인', '수원', '의왕', '과천'];
+
+    const monthLabel = document.getElementById('month-label');
+    const daysGrid = document.getElementById('days-grid');
+    const prevMonthBtn = document.getElementById('prev-month');
+    const nextMonthBtn = document.getElementById('next-month');
+    const todayBtn = document.getElementById('today-btn');
+    const resetLocalBtn = document.getElementById('reset-local-btn');
+
+    const selectedDateTitle = document.getElementById('selected-date-title');
+    const scheduleForm = document.getElementById('schedule-form');
+    const dateInput = document.getElementById('date-input');
+    const titleInput = document.getElementById('title-input');
+    const dayScheduleList = document.getElementById('day-schedule-list');
+
+    const todoForm = document.getElementById('todo-form');
+    const todoInput = document.getElementById('todo-input');
+    const todoList = document.getElementById('todo-list');
+    const todoCount = document.getElementById('todo-count');
+    const clearDoneTodosBtn = document.getElementById('clear-done-todos');
+    const questStatusPill = document.getElementById('quest-status-pill');
+
+    const aptKeyInput = document.getElementById('apt-service-key');
+    const aptPageInput = document.getElementById('apt-page');
+    const aptPerPageInput = document.getElementById('apt-per-page');
+    const fetchAptBtn = document.getElementById('fetch-apt-btn');
+    const aptKeywordInput = document.getElementById('apt-keyword');
+    const allRegionsBtn = document.getElementById('all-regions-btn');
+    const regionCheckboxes = Array.from(document.querySelectorAll('.region-cb'));
+    const aptStatus = document.getElementById('apt-status');
+    const aptList = document.getElementById('apt-list');
+
+    const detailModal = document.getElementById('detail-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const modalToggleDoneBtn = document.getElementById('modal-toggle-done');
+    const modalDeleteBtn = document.getElementById('modal-delete');
+    const modalCloseBtn = document.getElementById('modal-close');
+
+    function formatDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function normalizeDateStr(raw) {
+      if (!raw || typeof raw !== 'string') return '';
+      const digits = raw.replace(/\D/g, '');
+      if (digits.length >= 8) {
+        return `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`;
+      }
+      return '';
+    }
+
+    function pickFirstDate(row, keys) {
+      for (const key of keys) {
+        const normalized = normalizeDateStr(row[key]);
+        if (normalized) return normalized;
+      }
+      return '';
+    }
+
+    function extractShortRegion(areaNm, adres) {
+      const combined = `${areaNm || ''} ${adres || ''}`;
+      for (const reg of TARGET_REGIONS) {
+        if (combined.includes(reg)) return reg;
+      }
+      const firstToken = (areaNm || adres || '').trim().split(/\s+/)[0] || '공고';
+      return firstToken.replace(/(특별시|광역시|특별자치시|도)$/, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    const todayStr = formatDate(new Date());
+    let currentYear = new Date().getFullYear();
+    let currentMonth = new Date().getMonth();
+    let selectedDate = todayStr;
+    let activeModalScheduleId = null;
+
+    let schedules = JSON.parse(localStorage.getItem(SCHEDULE_KEY) || '[]');
+    let todos = JSON.parse(localStorage.getItem(TODO_KEY) || '[]');
+    let fetchedAptItems = [];
+    let lastTotalCount = null;
+    let lastPage = 1;
+
+    aptKeyInput.value = localStorage.getItem(APT_KEY_STORAGE) || '';
+
+    function saveSchedules() {
+      localStorage.setItem(SCHEDULE_KEY, JSON.stringify(schedules));
+    }
+
+    function saveTodos() {
+      localStorage.setItem(TODO_KEY, JSON.stringify(todos));
+    }
+
+    function addScheduleItem(targetDate, title, extra = {}) {
+      if (!targetDate || !title) return;
+      schedules.push({
+        id: crypto.randomUUID(),
+        date: targetDate,
+        title,
+        done: false,
+        ...extra,
+      });
+      selectedDate = targetDate;
+      const [y, m] = targetDate.split('-').map(Number);
+      currentYear = y;
+      currentMonth = m - 1;
+      saveSchedules();
+      renderAll();
+    }
+
+    function getChipLabel(item) {
+      const reg = item.shortRegion || '공고';
+      if (item.kind === 'apt-first') return `[${reg}] 청약`;
+      if (item.kind === 'apt-win') return `[${reg}] 당첨발표`;
+      return item.title;
+    }
+
+    function openScheduleModal(itemId) {
+      const item = schedules.find((s) => s.id === itemId);
+      if (!item) return;
+
+      activeModalScheduleId = item.id;
+      if (item.kind === 'apt-first') modalTitle.textContent = '1순위 청약 상세 정보';
+      else if (item.kind === 'apt-win') modalTitle.textContent = '당첨자발표 상세 정보';
+      else modalTitle.textContent = '일정 상세 정보';
+
+      if (item.aptDetail) {
+        const d = item.aptDetail;
+        modalBody.innerHTML = `
+          <div class="modal-detail-row"><strong>주택명:</strong> ${escapeHtml(d.houseNm)}</div>
+          <div class="modal-detail-row"><strong>지역:</strong> ${escapeHtml(d.shortRegion)} (${escapeHtml(d.areaNm || '-')})</div>
+          <div class="modal-detail-row"><strong>공급위치:</strong> ${escapeHtml(d.adres)}</div>
+          <div class="modal-detail-row"><strong>공급규모:</strong> ${escapeHtml(d.totSupply)}</div>
+          <div class="modal-detail-row"><strong>모집공고일:</strong> ${escapeHtml(d.pblancDate)}</div>
+          <div class="modal-detail-row"><strong>1순위 접수일:</strong> ${escapeHtml(d.rcept1Label)}</div>
+          <div class="modal-detail-row"><strong>당첨자발표일:</strong> ${escapeHtml(d.winDate || '-')}</div>
+          <div class="modal-detail-row"><strong>캘린더 등록일:</strong> ${escapeHtml(item.date)} (${item.done ? '완료' : '예정'})</div>
+        `;
+      } else {
+        modalBody.innerHTML = `
+          <div class="modal-detail-row"><strong>일정 제목:</strong> ${escapeHtml(item.title)}</div>
+          <div class="modal-detail-row"><strong>날짜:</strong> ${escapeHtml(item.date)}</div>
+          <div class="modal-detail-row"><strong>상태:</strong> ${item.done ? '완료됨' : '진행 전'}</div>
+        `;
+      }
+
+      detailModal.classList.add('open');
+      detailModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeScheduleModal() {
+      activeModalScheduleId = null;
+      detailModal.classList.remove('open');
+      detailModal.setAttribute('aria-hidden', 'true');
+    }
+
+    function updateSummaryPill() {
+      const doneSchedules = schedules.filter((s) => s.done).length;
+      const doneTodos = todos.filter((t) => t.done).length;
+      questStatusPill.textContent = `완료 ${doneSchedules + doneTodos}개`;
+    }
+
+    function renderCalendar() {
+      monthLabel.textContent = `${currentYear}년 ${currentMonth + 1}월`;
+      daysGrid.innerHTML = '';
+
+      const firstDayOfMonth = new Date(currentYear, currentMonth, 1);
+      const startWeekday = firstDayOfMonth.getDay();
+      const lastDateOfMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const prevMonthLastDate = new Date(currentYear, currentMonth, 0).getDate();
+
+      for (let i = startWeekday - 1; i >= 0; i--) {
+        daysGrid.appendChild(createDayCell(new Date(currentYear, currentMonth - 1, prevMonthLastDate - i), true));
+      }
+      for (let d = 1; d <= lastDateOfMonth; d++) {
+        daysGrid.appendChild(createDayCell(new Date(currentYear, currentMonth, d), false));
+      }
+      const totalCells = daysGrid.children.length;
+      const targetCells = totalCells > 35 ? 42 : 35;
+      for (let nextD = 1; daysGrid.children.length < targetCells; nextD++) {
+        daysGrid.appendChild(createDayCell(new Date(currentYear, currentMonth + 1, nextD), true));
+      }
+    }
+
+    function createDayCell(dateObj, isOtherMonth) {
+      const dateStr = formatDate(dateObj);
+      const cell = document.createElement('div');
+      cell.className = 'day-cell';
+      if (isOtherMonth) cell.classList.add('other-month');
+      if (dateStr === todayStr) cell.classList.add('today');
+      if (dateStr === selectedDate) cell.classList.add('selected');
+
+      const dayTop = document.createElement('div');
+      dayTop.className = 'day-top';
+
+      const numEl = document.createElement('div');
+      numEl.className = 'day-num';
+      numEl.textContent = dateObj.getDate();
+      dayTop.appendChild(numEl);
+
+      const dayItems = schedules.filter((s) => s.date === dateStr);
+      if (dayItems.length > 0) {
+        const badge = document.createElement('span');
+        badge.className = 'day-badge';
+        badge.textContent = `${dayItems.length}`;
+        dayTop.appendChild(badge);
+      }
+      cell.appendChild(dayTop);
+
+      dayItems.slice(0, 2).forEach((item) => {
+        const chip = document.createElement('div');
+        chip.className = 'event-chip'
+          + (item.kind === 'apt-first' ? ' apt-alert' : '')
+          + (item.kind === 'apt-win' ? ' apt-win' : '')
+          + (item.done ? ' done' : '');
+        chip.textContent = getChipLabel(item);
+        chip.title = item.aptDetail ? `${item.aptDetail.houseNm} (클릭해서 상세 보기)` : item.title;
+
+        chip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedDate = dateStr;
+          currentYear = dateObj.getFullYear();
+          currentMonth = dateObj.getMonth();
+          renderAll();
+          openScheduleModal(item.id);
+        });
+
+        cell.appendChild(chip);
+      });
+
+      if (dayItems.length > 2) {
+        const more = document.createElement('div');
+        more.className = 'more-count';
+        more.textContent = `+${dayItems.length - 2}개 더보기`;
+        cell.appendChild(more);
+      }
+
+      cell.addEventListener('click', () => {
+        selectedDate = dateStr;
+        currentYear = dateObj.getFullYear();
+        currentMonth = dateObj.getMonth();
+        renderAll();
+      });
+
+      return cell;
+    }
+
+    function renderDayPanel() {
+      selectedDateTitle.textContent = `${selectedDate} 일정`;
+      dateInput.value = selectedDate;
+
+      const dayItems = schedules.filter((s) => s.date === selectedDate);
+      dayScheduleList.innerHTML = '';
+
+      if (dayItems.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = '등록된 일정이 없습니다.';
+        dayScheduleList.appendChild(empty);
+        return;
+      }
+
+      dayItems.forEach((item) => {
+        const li = document.createElement('li');
+        const label = document.createElement('label');
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = item.done;
+        checkbox.addEventListener('change', () => {
+          item.done = checkbox.checked;
+          saveSchedules();
+          renderCalendar();
+          renderDayPanel();
+          updateSummaryPill();
+        });
+
+        const detailBtn = document.createElement('button');
+        detailBtn.type = 'button';
+        detailBtn.className = 'schedule-title-btn' + (item.done ? ' done' : '');
+        detailBtn.textContent = item.aptDetail
+          ? `${getChipLabel(item)} - ${item.aptDetail.houseNm}`
+          : item.title;
+        detailBtn.title = '클릭하여 상세 정보 보기';
+        detailBtn.addEventListener('click', () => openScheduleModal(item.id));
+
+        label.appendChild(checkbox);
+        label.appendChild(detailBtn);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'mini-btn del-btn';
+        delBtn.textContent = '삭제';
+        delBtn.addEventListener('click', () => {
+          schedules = schedules.filter((s) => s.id !== item.id);
+          saveSchedules();
+          renderCalendar();
+          renderDayPanel();
+          updateSummaryPill();
+        });
+
+        li.appendChild(label);
+        li.appendChild(delBtn);
+        dayScheduleList.appendChild(li);
+      });
+    }
+
+    function renderTodos() {
+      todoList.innerHTML = '';
+      const doneCount = todos.filter((t) => t.done).length;
+      todoCount.textContent = `${doneCount}/${todos.length}`;
+
+      if (todos.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = '해야 할 일이 없습니다.';
+        todoList.appendChild(empty);
+        return;
+      }
+
+      todos.forEach((todo) => {
+        const li = document.createElement('li');
+        const label = document.createElement('label');
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = todo.done;
+        checkbox.addEventListener('change', () => {
+          todo.done = checkbox.checked;
+          saveTodos();
+          renderTodos();
+          updateSummaryPill();
+        });
+
+        const span = document.createElement('span');
+        span.textContent = todo.title;
+        if (todo.done) span.className = 'done';
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'mini-btn del-btn';
+        delBtn.textContent = '삭제';
+        delBtn.addEventListener('click', () => {
+          todos = todos.filter((t) => t.id !== todo.id);
+          saveTodos();
+          renderTodos();
+          updateSummaryPill();
+        });
+
+        li.appendChild(label);
+        li.appendChild(delBtn);
+        todoList.appendChild(li);
+      });
+    }
+
+    function getFilteredAptItems() {
+      const activeRegions = regionCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+      const keyword = aptKeywordInput.value.trim().toLowerCase();
+
+      return fetchedAptItems.filter((row) => {
+        const houseNm = String(row.HOUSE_NM || '');
+        const areaNm = String(row.SUBSCRPT_AREA_CODE_NM || '');
+        const adres = String(row.HSSPLY_ADRES || '');
+        const combinedLocation = `${areaNm} ${adres}`;
+
+        const matchesRegion =
+          activeRegions.length === 0
+            ? false
+            : activeRegions.some((reg) => combinedLocation.includes(reg));
+
+        if (!matchesRegion) return false;
+        if (!keyword) return true;
+        return `${houseNm} ${areaNm} ${adres}`.toLowerCase().includes(keyword);
+      });
+    }
+
+    function renderAptCards() {
+      aptList.innerHTML = '';
+
+      if (fetchedAptItems.length === 0) {
+        aptList.innerHTML = '<div class="empty">조회된 청약 공고가 없습니다.</div>';
+        return;
+      }
+
+      const filtered = getFilteredAptItems();
+      const activeRegions = regionCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+      const regionSummary = activeRegions.length > 0 ? activeRegions.join(', ') : '선택 없음';
+
+      aptStatus.textContent =
+        `조회 ${fetchedAptItems.length}건(전체 ${lastTotalCount ?? fetchedAptItems.length}건, 페이지 ${lastPage}) 중 ` +
+        `[${regionSummary}] 조건 일치 ${filtered.length}건 표시`;
+
+      if (filtered.length === 0) {
+        aptList.innerHTML = '<div class="empty">선택한 지역 또는 검색어에 맞는 청약 공고가 없습니다.</div>';
+        return;
+      }
+
+      filtered.forEach((row) => {
+        const houseNm = row.HOUSE_NM || '주택명 미상';
+        const areaNm = row.SUBSCRPT_AREA_CODE_NM || '';
+        const adres = row.HSSPLY_ADRES || '위치 정보 없음';
+        const shortRegion = extractShortRegion(areaNm, adres);
+        const pblancDate = normalizeDateStr(row.RCRIT_PBLANC_DE) || row.RCRIT_PBLANC_DE || '-';
+        const rcept1Date = pickFirstDate(row, [
+          'GNRL_RNK1_CRSPAREA_RCPTDE',
+          'GNRL_RNK1_ETC_GG_RCPTDE',
+          'GNRL_RNK1_ETC_AREA_RCPTDE',
+          'RCEPT_BGNDE',
+        ]);
+        const rcept1EndDate = pickFirstDate(row, [
+          'GNRL_RNK1_CRSPAREA_ENDDE',
+          'GNRL_RNK1_ETC_GG_ENDDE',
+          'GNRL_RNK1_ETC_AREA_ENDDE',
+          'RCEPT_ENDDE',
+        ]);
+        const winDate = pickFirstDate(row, [
+          'PRZWNER_PRESNATN_DE',
+          'PRZNSP_PRESNATN_DE',
+          'SPSPLY_PRZWNER_PRESNATN_DE',
+        ]);
+        const totSupply = row.TOT_SUPLY_HSHLDCO ? `${row.TOT_SUPLY_HSHLDCO}세대` : '-';
+
+        const rcept1Label = rcept1Date
+          ? (rcept1EndDate && rcept1EndDate !== rcept1Date ? `${rcept1Date} ~ ${rcept1EndDate}` : rcept1Date)
+          : '-';
+
+        const aptDetailSnapshot = {
+          houseNm, areaNm, adres, shortRegion, pblancDate, rcept1Label, winDate, totSupply,
+        };
+
+        const card = document.createElement('div');
+        card.className = 'apt-card';
+
+        const info = document.createElement('div');
+        const nameEl = document.createElement('div');
+        nameEl.className = 'apt-name';
+        nameEl.textContent = `[${areaNm || shortRegion}] ${houseNm}`;
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'apt-meta';
+        metaEl.innerHTML = `
+          <div>위치: ${escapeHtml(adres)}</div>
+          <div>공급규모: ${escapeHtml(totSupply)}</div>
+          <div>모집공고일: ${escapeHtml(pblancDate)}</div>
+          <div>1순위 접수: ${escapeHtml(rcept1Label)}</div>
+          <div>당첨자발표: ${escapeHtml(winDate || '-')}</div>
+        `;
+
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'apt-actions';
+
+        if (rcept1Date) {
+          const add1Btn = document.createElement('button');
+          add1Btn.type = 'button';
+          add1Btn.className = 'mini-btn mint-btn';
+          add1Btn.textContent = `1순위 일정 (${rcept1Date})`;
+          add1Btn.addEventListener('click', () => {
+            addScheduleItem(rcept1Date, `[${shortRegion}] 청약 - ${houseNm}`, {
+              kind: 'apt-first', shortRegion, aptDetail: aptDetailSnapshot,
+            });
+          });
+          actions.appendChild(add1Btn);
+        }
+
+        if (winDate) {
+          const addWinBtn = document.createElement('button');
+          addWinBtn.type = 'button';
+          addWinBtn.className = 'mini-btn gold-btn';
+          addWinBtn.textContent = `당첨발표 일정 (${winDate})`;
+          addWinBtn.addEventListener('click', () => {
+            addScheduleItem(winDate, `[${shortRegion}] 당첨발표 - ${houseNm}`, {
+              kind: 'apt-win', shortRegion, aptDetail: aptDetailSnapshot,
+            });
+          });
+          actions.appendChild(addWinBtn);
+        }
+
+        card.appendChild(info);
+        card.appendChild(actions);
+        aptList.appendChild(card);
+      });
+    }
+
+    async function fetchAptList() {
+      const rawKey = aptKeyInput.value.trim();
+      if (!rawKey) {
+        aptStatus.textContent = '서비스 인증키를 먼저 입력해 주세요.';
+        return;
+      }
+
+      localStorage.setItem(APT_KEY_STORAGE, rawKey);
+      const page = Math.max(1, Number(aptPageInput.value) || 1);
+      const perPage = Math.min(100, Math.max(1, Number(aptPerPageInput.value) || 30));
+
+      const encodedKey = rawKey.includes('%') ? rawKey : encodeURIComponent(rawKey);
+      const url = `${APT_ENDPOINT}?page=${page}&perPage=${perPage}&serviceKey=${encodedKey}`;
+
+      aptStatus.textContent = '청약 공고를 불러오는 중입니다...';
+      fetchAptBtn.disabled = true;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!res.ok || data.code) {
+          aptStatus.textContent = `조회 오류: ${data.msg || `HTTP ${res.status}`}`;
+          fetchedAptItems = [];
+          renderAptCards();
+          return;
+        }
+
+        fetchedAptItems = Array.isArray(data.data) ? data.data : [];
+        lastTotalCount = data.totalCount ?? fetchedAptItems.length;
+        lastPage = page;
+        renderAptCards();
+      } catch (err) {
+        aptStatus.textContent = `요청 실패: ${err.message} (HTTPS 환경 및 인증키를 확인해 주세요.)`;
+      } finally {
+        fetchAptBtn.disabled = false;
+      }
+    }
+
+    function renderAll() {
+      renderCalendar();
+      renderDayPanel();
+      renderTodos();
+      updateSummaryPill();
+    }
+
+    resetLocalBtn.addEventListener('click', () => {
+      if (!confirm('이 브라우저에 저장된 일정, 할 일, 인증키를 모두 초기화할까요?')) return;
+      localStorage.removeItem(SCHEDULE_KEY);
+      localStorage.removeItem(TODO_KEY);
+      localStorage.removeItem(APT_KEY_STORAGE);
+      schedules = [];
+      todos = [];
+      fetchedAptItems = [];
+      aptKeyInput.value = '';
+      aptStatus.textContent = '초기화되었습니다. 인증키를 입력한 뒤 [청약 공고 불러오기]를 눌러 주세요.';
+      renderAptCards();
+      renderAll();
+    });
+
+    scheduleForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = titleInput.value.trim();
+      const targetDate = dateInput.value || selectedDate;
+      if (!title) return;
+      addScheduleItem(targetDate, title);
+      titleInput.value = '';
+    });
+
+    todoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = todoInput.value.trim();
+      if (!title) return;
+      todos.push({ id: crypto.randomUUID(), title, done: false });
+      todoInput.value = '';
+      saveTodos();
+      renderTodos();
+      updateSummaryPill();
+    });
+
+    clearDoneTodosBtn.addEventListener('click', () => {
+      todos = todos.filter((t) => !t.done);
+      saveTodos();
+      renderTodos();
+      updateSummaryPill();
+    });
+
+    prevMonthBtn.addEventListener('click', () => {
+      currentMonth -= 1;
+      if (currentMonth < 0) { currentMonth = 11; currentYear -= 1; }
+      renderCalendar();
+    });
+
+    nextMonthBtn.addEventListener('click', () => {
+      currentMonth += 1;
+      if (currentMonth > 11) { currentMonth = 0; currentYear += 1; }
+      renderCalendar();
+    });
+
+    todayBtn.addEventListener('click', () => {
+      const now = new Date();
+      currentYear = now.getFullYear();
+      currentMonth = now.getMonth();
+      selectedDate = formatDate(now);
+      renderCalendar();
+      renderDayPanel();
+    });
+
+    fetchAptBtn.addEventListener('click', fetchAptList);
+    aptKeywordInput.addEventListener('input', renderAptCards);
+    regionCheckboxes.forEach((cb) => cb.addEventListener('change', renderAptCards));
+    allRegionsBtn.addEventListener('click', () => {
+      regionCheckboxes.forEach((cb) => { cb.checked = true; });
+      renderAptCards();
+    });
+
+    modalCloseBtn.addEventListener('click', closeScheduleModal);
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeScheduleModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && detailModal.classList.contains('open')) closeScheduleModal();
+    });
+
+    modalToggleDoneBtn.addEventListener('click', () => {
+      if (!activeModalScheduleId) return;
+      const target = schedules.find((s) => s.id === activeModalScheduleId);
+      if (!target) return;
+      target.done = !target.done;
+      saveSchedules();
+      renderAll();
+      openScheduleModal(target.id);
+    });
+
+    modalDeleteBtn.addEventListener('click', () => {
+      if (!activeModalScheduleId) return;
+      schedules = schedules.filter((s) => s.id !== activeModalScheduleId);
+      saveSchedules();
+      closeScheduleModal();
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
